@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorite Things</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .item-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .item-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .item-image {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .item-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .item-content {
+            padding: 20px;
+        }
+
+        .item-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-rating {
+            color: #ffd43b;
+            margin: 10px 0;
+        }
+
+        .item-description {
+            margin-bottom: 15px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        .favorites-counter {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .counter-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffd43b;
+            display: inline-block;
+            min-width: 40px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heart"></i> My Favorite Things</h1>
+            <p class="subtitle">A collection of items that bring me joy, inspiration, and comfort in my daily life</p>
+        </header>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="tech">Tech</button>
+            <button class="filter-btn" data-filter="book">Books</button>
+            <button class="filter-btn" data-filter="food">Food</button>
+            <button class="filter-btn" data-filter="travel">Travel</button>
+        </div>
+        
+        <div class="favorites-counter">
+            You're viewing <span class="counter-number">10</span> favorite items
+        </div>
+        
+        <div class="items-grid">
+            <!-- Tech Items -->
+            <div class="item-card" data-category="tech">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Tech</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-laptop"></i> MacBook Pro</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="item-description">My trusty workhorse that handles everything from coding to creative projects with incredible performance and battery life.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-calendar"></i> Purchased: 2022</span>
+                        <span><i class="fas fa-bolt"></i> Daily Driver</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="item-card" data-category="tech">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1607853554439-0069ec0f29b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Tech</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-headphones"></i> Sony WH-1000XM5</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="item-description">Best noise-cancelling headphones I've ever owned. Perfect for focusing in noisy environments and enjoying music.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-calendar"></i> Purchased: 2023</span>
+                        <span><i class="fas fa-music"></i> Essential</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Books -->
+            <div class="item-card" data-category="book">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Books</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-book"></i> Atomic Habits</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="item-description">Life-changing book about building good habits and breaking bad ones through practical, science-backed strategies.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-user"></i> James Clear</span>
+                        <span><i class="fas fa-lightbulb"></i> Self-Help</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="item-card" data-category="book">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1629992101753-56d196c8aabb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Books</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-book"></i> Sapiens</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <p class="item-description">A fascinating journey through the history of humankind, exploring how we became the dominant species on Earth.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-user"></i> Yuval Noah Harari</span>
+                        <span><i class="fas fa-history"></i> History</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Food -->
+            <div class="item-card" data-category="food">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1606491956689-2ea866880c84?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1201&q=80')">
+                    <span class="item-tag">Food</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-pizza-slice"></i> Neapolitan Pizza</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="item-description">Authentic wood-fired pizza with simple, high-quality ingredients. The perfect balance of crispy and chewy!</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-utensils"></i> Italian Cuisine</span>
+                        <span><i class="fas fa-fire"></i> Wood-Fired</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="item-card" data-category="food">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Food</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-coffee"></i> Specialty Coffee</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="item-description">Freshly brewed coffee from single-origin beans. My morning ritual that I never skip!</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-mug-hot"></i> Morning Essential</span>
+                        <span><i class="fas fa-seedling"></i> Single Origin</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Travel -->
+            <div class="item-card" data-category="travel">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Travel</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-mountain"></i> Swiss Alps</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="item-description">Breathtaking mountain scenery, crystal-clear lakes, and charming villages. My happy place in nature.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Switzerland</span>
+                        <span><i class="fas fa-hiking"></i> Adventure</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="item-card" data-category="travel">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Travel</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-umbrella-beach"></i> Bali Beaches</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="item-description">Turquoise waters, volcanic black sand, and stunning sunsets. The ultimate tropical paradise for relaxation.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Indonesia</span>
+                        <span><i class="fas fa-sun"></i> Tropical</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mixed -->
+            <div class="item-card" data-category="tech">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1530893609608-32a9af3aa95c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80')">
+                    <span class="item-tag">Tech</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-camera"></i> Fujifilm X-T4</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <p class="item-description">My go-to camera for travel photography. Beautiful film simulations and perfect ergonomics.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-calendar"></i> Purchased: 2021</span>
+                        <span><i class="fas fa-image"></i> Photography</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="item-card" data-category="book">
+                <div class="item-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1495640388908-05fa85288e61?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                    <span class="item-tag">Books</span>
+                </div>
+                <div class="item-content">
+                    <h3 class="item-title"><i class="fas fa-book"></i> The Creative Habit</h3>
+                    <div class="item-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="item-description">Twyla Tharp's masterpiece on creativity as a daily practice. Full of practical exercises and wisdom.</p>
+                    <div class="item-meta">
+                        <span><i class="fas fa-user"></i> Twyla Tharp</span>
+                        <span><i class="fas fa-paint-brush"></i> Creativity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.item-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Filter items
+                    items.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                    
+                    // Update counter
+                    const visibleItems = document.querySelectorAll('.item-card[style*="display: block"]').length;
+                    document.querySelector('.counter-number').textContent = visibleItems;
+                });
+            });
+            
+            // Add hover effects to cards
+            items.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Counter animation
+            const counter = document.querySelector('.favorites-counter');
+            setInterval(() => {
+                counter.style.animation = 'none';
+                setTimeout(() => {
+                    counter.style.animation = 'pulse 2s infinite';
+                }, 10);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
